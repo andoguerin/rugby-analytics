@@ -15,6 +15,6 @@ git log --oneline
 
 Un commit est un point de sauvegarde local. Avant de le créer, vérifier les fichiers ajoutés et les modifications. Pour un essai important : `git switch -c nom-de-la-modification`. Revenir sur `main` après avoir enregistré les changements.
 
-Les dépôts sont locaux, sans remote GitHub. Une copie sur ce seul disque ne protège pas d'une panne du disque. La publication ou la sauvegarde distante sera configurée séparément.
+Le dépôt est relié à un dépôt GitHub **privé**, nommé `origin`. Après un commit, `git push` envoie la nouvelle version sur GitHub ; enregistrer un fichier ou faire un commit seul ne l'envoie pas. `git status -sb` permet de vérifier la branche et son avance éventuelle. Les vidéos et données ignorées nécessitent toujours une sauvegarde séparée.
 
 Ne pas forcer l'ajout des fichiers ignorés : matchs réels, noms de joueurs, vidéos, secrets et poids de modèles restent hors du dépôt. Dans les notebooks, effacer les sorties contenant des données personnelles avant un commit.
