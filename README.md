@@ -1,21 +1,49 @@
 # RugbyAnalytics
 
-Application Windows de codage vidéo et d'analyse de matchs de rugby, écrite en Python avec PySide6 et OpenCV.
+*[Version française](README.fr.md)*
+
+A desktop application for **video coding and match analysis in rugby**, written in Python (PySide6 + OpenCV). I built it to code full matches for an amateur club: tag events on the video, track possession and territory, and turn the coding into team and player statistics that coaches can use.
+
+It is also the data source for my [computer vision project](https://github.com/andoguerin/rugby-computer-vision): the timestamped events coded here are used to find training examples for automatic phase recognition.
+
+## Features
+
+**Video coding**
+- Local video playback with frame-by-frame navigation and keyboard shortcuts
+- YouTube import (via yt-dlp and FFmpeg) for matches published online
+- Team events for both sides: lineouts (won / obtained / lost), scrums, mauls, penalties by type, turnovers, scoring (try, penalty, conversion)
+- Live possession tracking (home / away) and territory tracking by pitch zone (A / Z / E / R shortcuts)
+- Individual coding for the club's own players, with rosters and substitutions: contacts, rucks, passes, kicks, tackles made / missed, line breaks, knock-ons, cards, penalties
+- Action history with editing, so coding mistakes can be fixed after the fact
+
+**Analysis dashboards**
+- Overview: possession time, penalties conceded, turnovers won, possession and territory share
+- Clickable event timeline (click an event to jump to that moment in the video) and score evolution
+- Territory / 22 m dashboard
+- Game sequences: total vs. effective playing time, ratio, average and longest sequence, sequence length distribution, phases before tries
+
+**Export**
+- Excel export (openpyxl) of team events, possessions, zones and individual actions for further analysis
+
+**Distribution**
+- Packaged as a standalone Windows executable with PyInstaller, so staff can use it without installing Python
 
 ## Code
 
-| Fichier | Rôle |
+| File | Role |
 | --- | --- |
-| `rugby_analysis_pyside_6_mvp.py` | Interface principale, vidéo, statistiques et exports |
-| `individual.py` | Joueurs, effectifs et actions individuelles |
-| `action_history.py` | Historique et modification des actions |
-| `RugbyAnalytics.spec` | Construction de l'exécutable avec PyInstaller |
+| `rugby_analysis_pyside_6_mvp.py` | Main window, video player, event coding, dashboards (custom-painted charts) and exports |
+| `individual.py` | Rosters, substitutions and individual player actions |
+| `action_history.py` | Action history and editing |
+| `RugbyAnalytics.spec` | PyInstaller build |
 
-Le dépôt reste dans le dossier `analyse_rugby` pour préserver les chemins existants. Nom de projet : **rugby-analytics**.
+About 4,500 lines of Python.
 
-## Installation sur un autre poste
+## Stack
 
-Base actuelle : Python 3.10.11. Les versions des dépendances directes correspondent à l'environnement local existant ; ce fichier n'est pas un verrouillage de toutes les dépendances transitives.
+Python 3.10 · PySide6 (Qt) · OpenCV · openpyxl · yt-dlp / FFmpeg · PyInstaller · Git
+
+## Running it
 
 ```powershell
 py -3.10 -m venv venv
@@ -24,18 +52,8 @@ Copy-Item bidart_rosters.example.json bidart_rosters.json
 .\venv\Scripts\python.exe rugby_analysis_pyside_6_mvp.py
 ```
 
-Ne pas remplacer un `bidart_rosters.json` existant : il contient les effectifs locaux. L'exemple est une liste vide, sans données de joueurs. Pour l'import YouTube, les outils externes yt-dlp, FFmpeg et éventuellement Deno sont distincts des dépendances Python ; consulter leur installation sur le poste.
+Videos, match files, real rosters and builds are kept out of Git. The roster example is an empty list, with no player data. The interface is in French.
 
-## Poste actuel
+---
 
-Le raccourci **Lancer RugbyAnalytics** ouvre l'exécutable. **Lancer la version Python** exécute le code modifiable avec le même dossier de données. Ne pas modifier le même match avec deux instances à la fois. Le répertoire de travail détermine où sont créés `rugby_app_data` et `videos_importees`.
-
-Modifier le Python ne modifie pas automatiquement l'exécutable. Pour construire une version séparée depuis la racine du dépôt :
-
-```powershell
-.\venv\Scripts\python.exe -m PyInstaller --noconfirm --workpath build --distpath dist-developpement RugbyAnalytics.spec
-```
-
-## Données et versions
-
-Vidéos, JSON de matchs, effectifs réels, environnement Python, exécutables et résultats sont ignorés par Git. Ils restent sur le disque. Le code et les ressources de compilation sont suivis. Voir [le guide Git](docs/git-workflow.md).
+The same workflow applies to football: an analyst-facing tool that turns video into structured, timestamped event data, with team and individual metrics built on top of it.
